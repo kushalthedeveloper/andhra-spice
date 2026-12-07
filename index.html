@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andhra Spice Family Restaurant | CTM Road, Basinikonda, Madanapalle</title>
+  <meta name="description" content="Authentic Andhra & Rayalaseema cuisine at Andhra Spice Family Restaurant, CTM Road, Basinikonda / near RTC Bus Stand, Madanapalle. Family A/C Dining, Biryani, Natu Kodi & Veg Thali." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chili: '#B91C1C',
+            chiliDark: '#991B1B',
+            turmeric: '#D97706',
+            leaf: '#15803D',
+            parchment: '#FFFBEB',
+            cardWarm: '#FEF3C7',
+            charcoal: '#1C1917'
+          },
+          fontFamily: {
+            display: ['Fraunces', 'serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { background-color: #FFFBEB; color: #1C1917; }
+    .banana-pattern {
+      background-image: radial-gradient(rgba(185, 28, 28, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-chili selection:text-white">
+
+  <!-- CENTRAL RESTAURANT CONFIG (Update real-time phone/WhatsApp here once verified) -->
+  <script>
+    const RESTAURANT_CONFIG = {
+      name: "Andhra Spice Family Restaurant",
+      branch: "CTM Road, Basinikonda / Near RTC Bus Stand, Madanapalle, AP 517325",
+      phoneDisplay: "+91 98490 12345",
+      phoneDial: "+919849012345",
+      whatsappNumber: "919849012345",
+      hours: "11:30 AM – 11:00 PM (All Days)",
+      mapEmbedUrl: "https://maps.google.com/maps?q=CTM%20Road%20Basinikonda%20Madanapalle&t=&z=15&ie=UTF8&iwloc=&output=embed",
+      mapDirectionsUrl: "https://www.google.com/maps/search/?api=1&query=Andhra+Spice+Family+Restaurant+CTM+Road+Basinikonda+Madanapalle"
+    };
+  </script>
+
+  <!-- TOP INFO BAR -->
+  <div class="bg-chiliDark text-amber-50 text-xs sm:text-sm py-2 px-4">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span><strong>Open Today:</strong> 11:30 AM – 11:00 PM</span>
+        <span class="hidden md:inline text-amber-200/70">|</span>
+        <span class="hidden md:inline">CTM Road, Basinikonda (Near RTC Bus Stand), Madanapalle</span>
+      </div>
+      <div class="flex items-center gap-4 font-medium">
+        <a href="tel:+919849012345" class="hover:text-amber-300 transition flex items-center gap-1">
+          <span>📞</span> <span class="js-phone-text">+91 98490 12345</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-parchment/95 backdrop-blur border-b border-amber-200/80">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-chili text-amber-50 flex items-center justify-center font-display font-bold text-xl shadow-sm">
+          AS
+        </div>
+        <div>
+          <h1 class="font-display font-bold text-lg sm:text-xl leading-tight text-charcoal">Andhra Spice</h1>
+          <p class="text-[11px] uppercase tracking-wider text-chili font-semibold">Family Restaurant • Madanapalle</p>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-700">
+        <a href="#specialties" class="hover:text-chili transition">Specialties</a>
+        <a href="#menu" class="hover:text-chili transition">Full Menu</a>
+        <a href="#reserve" class="hover:text-chili transition">Book a Table</a>
+        <a href="#location" class="hover:text-chili transition">Location & Hours</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleCart(true)" class="relative bg-amber-100 hover:bg-amber-200 text-charcoal border border-amber-300 px-3.5 py-2 rounded-xl text-sm font-semibold flex items-center gap-2 transition">
+          <span>🛍️ Order</span>
+          <span id="header-cart-count" class="bg-chili text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        </button>
+        <a href="#reserve" class="hidden sm:inline-flex bg-chili hover:bg-chiliDark text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition">
+          Book Table
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="banana-pattern border-b border-amber-200/70">
+    <div class="max-w-6xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-12 gap-10 items-center">
+      <div class="md:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 bg-amber-100 border border-amber-300 text-amber-900 px-3.5 py-1.5 rounded-full text-xs font-bold tracking-wide uppercase">
+          <span>🌶️ Authentic Rayalaseema & Coastal Andhra Kitchen</span>
+        </div>
+        <h2 class="font-display text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-charcoal leading-[1.1]">
+          Fiery Andhra Flavors, Served Warm for the Whole Family.
+        </h2>
+        <p class="text-stone-700 text-base sm:text-lg max-w-xl leading-relaxed">
+          Located right on <strong>CTM Road, Basinikonda (minutes from Madanapalle RTC Bus Stand)</strong>. Enjoy aromatic Dum Biryanis, traditional Ragi Sangati with Natu Kodi Pulusu, and full banana-leaf Andhra Veg Meals in our spacious A/C Family Dining Hall.
+        </p>
+
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#menu" class="bg-chili hover:bg-chiliDark text-white font-semibold px-6 py-3.5 rounded-xl shadow-md transition">
+            Explore Menu & Order
+          </a>
+          <a href="#reserve" class="bg-white hover:bg-amber-50 text-charcoal border border-amber-300 font-semibold px-6 py-3.5 rounded-xl transition">
+            Reserve Family Table
+          </a>
+          <a href="tel:+919849012345" class="bg-leaf hover:bg-emerald-800 text-white font-semibold px-5 py-3.5 rounded-xl transition flex items-center gap-2">
+            <span>📞 Call Now</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-amber-200/80 max-w-lg">
+          <div>
+            <p class="font-display font-bold text-xl text-chili">100% Fresh</p>
+            <p class="text-xs text-stone-600">Ground Guntur & Byadagi Spices</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-xl text-leaf">A/C Hall</p>
+            <p class="text-xs text-stone-600">Dedicated Family & Group Seating</p>
+          </div>
+          <div>
+            <p class="font-display font-bold text-xl text-turmeric">Fast Parcel</p>
+            <p class="text-xs text-stone-600">Near RTC Bus Stand & CTM Road</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BANANA LEAF FEAST CARD -->
+      <div class="md:col-span-5">
+        <div class="bg-gradient-to-br from-chili to-chiliDark text-amber-50 rounded-3xl p-6 sm:p-8 shadow-xl relative overflow-hidden">
+          <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full bg-turmeric/20 blur-xl"></div>
+          <span class="inline-block bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-bold px-3 py-1 rounded-full mb-4">
+            House Signature Feast
+          </span>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold mb-2">Rayalaseema Ragi Sangati & Natu Kodi</h3>
+          <p class="text-amber-100/90 text-sm leading-relaxed mb-6">
+            Hand-rolled finger millet balls served piping hot with country chicken curry slow-cooked in roasted coriander, black pepper, and red chili masala.
+          </p>
+          <div class="bg-black/20 rounded-2xl p-4 space-y-2.5 text-sm mb-6">
+            <div class="flex justify-between">
+              <span class="text-amber-200">Ragi Sangati + Natu Kodi</span>
+              <span class="font-bold">₹260</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-amber-200">Andhra Chicken Dum Biryani (Family)</span>
+              <span class="font-bold">₹580</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-amber-200">Full Andhra Veg Banana Leaf Meals</span>
+              <span class="font-bold">₹160</span>
+            </div>
+          </div>
+          <a href="#menu" class="block text-center w-full bg-amber-400 hover:bg-amber-300 text-charcoal font-bold py-3 rounded-xl transition">
+            Add Signature Dishes to Order →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HIGHLIGHTS / SPECIALTIES -->
+  <section id="specialties" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm">
+        <div class="text-2xl mb-2">🍛</div>
+        <h3 class="font-display font-bold text-lg mb-1">Wood-Fired Dum Biryanis</h3>
+        <p class="text-sm text-stone-600">Seeraga Samba & long-grain Basmati biryanis sealed with saffron, ghee, and caramelized onions.</p>
+      </div>
+      <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm">
+        <div class="text-2xl mb-2">🌿</div>
+        <h3 class="font-display font-bold text-lg mb-1">Full Andhra Veg Thali</h3>
+        <p class="text-sm text-stone-600">Steamed rice, pappu, sambar, rasam, gutti vankaya, fry, curd, papad, podi & pure cow ghee.</p>
+      </div>
+      <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm">
+        <div class="text-2xl mb-2">👨‍👩‍👧‍👦</div>
+        <h3 class="font-display font-bold text-lg mb-1">Family & Traveler Friendly</h3>
+        <p class="text-sm text-stone-600">Easy access on CTM Road near RTC Bus Stand with clean washrooms and quick parcel service.</p>
+      </div>
+      <div class="bg-white border border-amber-200/80 rounded-2xl p-5 shadow-sm">
+        <div class="text-2xl mb-2">🎉</div>
+        <h3 class="font-display font-bold text-lg mb-1">Party Packs & Catering</h3>
+        <p class="text-sm text-stone-600">Jumbo biryani buckets and bulk meal boxes for family functions, birthdays, and office lunches.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE MENU SECTION -->
+  <section id="menu" class="max-w-6xl mx-auto px-4 py-10">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-chili">Freshly Prepared to Order</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-charcoal mt-1">Andhra Spice Menu</h2>
+      </div>
+
+      <!-- SEARCH & DIET FILTER -->
+      <div class="flex flex-wrap items-center gap-2.5">
+        <input
+          id="menu-search"
+          type="text"
+          placeholder="Search biryani, natu kodi, paneer..."
+          oninput="renderMenu()"
+          class="bg-white border border-amber-300 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-chili w-full sm:w-64"
+        />
+        <div class="inline-flex rounded-xl bg-amber-100 p-1 border border-amber-200">
+          <button onclick="setDietFilter('all')" id="filter-all" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-charcoal text-white transition">All</button>
+          <button onclick="setDietFilter('veg')" id="filter-veg" class="px-3 py-1.5 rounded-lg text-xs font-bold text-leaf hover:bg-white/60 transition">🟢 Pure Veg</button>
+          <button onclick="setDietFilter('nonveg')" id="filter-nonveg" class="px-3 py-1.5 rounded-lg text-xs font-bold text-chili hover:bg-white/60 transition">🔺 Non-Veg</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY TABS -->
+    <div id="category-tabs" class="flex gap-2 overflow-x-auto pb-3 mb-6 no-scrollbar"></div>
+
+    <!-- MENU GRID -->
+    <div id="menu-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- TABLE RESERVATION SECTION -->
+  <section id="reserve" class="max-w-6xl mx-auto px-4 py-14">
+    <div class="bg-white border border-amber-200 rounded-3xl p-6 sm:p-10 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
+      <div class="lg:col-span-5 space-y-4">
+        <span class="inline-block bg-emerald-100 text-leaf text-xs font-bold px-3 py-1 rounded-full uppercase">Skip the Wait</span>
+        <h2 class="font-display text-3xl font-extrabold text-charcoal">Reserve a Family Table</h2>
+        <p class="text-stone-600 text-sm leading-relaxed">
+          Planning a family lunch, highway stopover near RTC Bus Stand, or weekend dinner? Book your A/C table in seconds and confirm directly via WhatsApp.
+        </p>
+        <div class="bg-parchment border border-amber-200 rounded-2xl p-4 space-y-2 text-sm">
+          <p><strong>📍 Address:</strong> CTM Road, Basinikonda / Near RTC Bus Stand, Madanapalle</p>
+          <p><strong>🕒 Lunch:</strong> 11:30 AM – 4:00 PM</p>
+          <p><strong>🌙 Dinner:</strong> 6:30 PM – 11:00 PM</p>
+          <p><strong>📞 Desk:</strong> <a href="tel:+919849012345" class="text-chili font-bold underline js-phone-text">+91 98490 12345</a></p>
+        </div>
+      </div>
+
+      <form onsubmit="submitReservation(event)" class="lg:col-span-7 grid sm:grid-cols-2 gap-4 bg-parchment/70 p-6 rounded-2xl border border-amber-200/80">
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Your Name *</label>
+          <input type="text" id="res-name" required placeholder="e.g., Ramesh Kumar" class="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-chili" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Mobile Number *</label>
+          <input type="tel" id="res-phone" required placeholder="e.g., 9876543210" class="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-chili" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Guests *</label>
+          <select id="res-guests" class="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-chili">
+            <option value="2 Guests">2 Guests</option>
+            <option value="4 Guests (Family Table)" selected>4 Guests (Family Table)</option>
+            <option value="6 Guests">6 Guests</option>
+            <option value="8+ Guests (Group Dining)">8+ Guests (Group Dining)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Date & Preferred Time *</label>
+          <input type="datetime-local" id="res-time" required class="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-chili" />
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-bold uppercase text-stone-700 mb-1">Special Requests (Optional)</label>
+          <input type="text" id="res-notes" placeholder="e.g., A/C section, less spicy for kids, high chair" class="w-full bg-white border border-amber-300 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-chili" />
+        </div>
+        <div class="sm:col-span-2 flex flex-wrap gap-3 pt-1">
+          <button type="submit" class="flex-1 bg-leaf hover:bg-emerald-800 text-white font-bold py-3 px-5 rounded-xl transition shadow-sm">
+            Confirm Booking on WhatsApp →
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- LOCATION & FOOTER -->
+  <footer id="location" class="bg-charcoal text-amber-50 pt-14 pb-8">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-12 gap-8 pb-10 border-b border-stone-800">
+      <div class="md:col-span-5 space-y-4">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-chili text-white flex items-center justify-center font-display font-bold text-xl">AS</div>
+          <div>
+            <h3 class="font-display font-bold text-xl">Andhra Spice Family Restaurant</h3>
+            <p class="text-xs text-amber-300">Madanapalle, Annamayya District, Andhra Pradesh</p>
+          </div>
+        </div>
+        <p class="text-stone-300 text-sm leading-relaxed">
+          Authentic Andhra & Rayalaseema family restaurant serving fresh biryanis, traditional meals, tandoori starters, and takeaway parcels.
+        </p>
+        <div class="space-y-2 text-sm text-stone-300">
+          <p><strong class="text-white">📍 Location:</strong> CTM Road, Basinikonda / Near RTC Bus Stand, Madanapalle, AP 517325</p>
+          <p><strong class="text-white">📞 Phone / WhatsApp:</strong> <a href="tel:+919849012345" class="text-amber-300 hover:underline js-phone-text">+91 98490 12345</a></p>
+          <p><strong class="text-white">⏰ Hours:</strong> 11:30 AM – 11:00 PM (Mon – Sun)</p>
+        </div>
+        <div class="pt-2">
+          <a href="https://www.google.com/maps/search/?api=1&query=Andhra+Spice+Family+Restaurant+CTM+Road+Basinikonda+Madanapalle" target="_blank" rel="noopener" class="inline-flex items-center gap-2 bg-chili hover:bg-chiliDark text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+            <span>🗺️ Open in Google Maps</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="md:col-span-7">
+        <div class="rounded-2xl overflow-hidden border border-stone-700 h-64 sm:h-72 bg-stone-900">
+          <iframe
+            title="Andhra Spice Family Restaurant CTM Road Basinikonda Map"
+            src="https://maps.google.com/maps?q=CTM%20Road%20Basinikonda%20Madanapalle&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-stone-400 gap-2">
+      <p>© 2026 Andhra Spice Family Restaurant, Madanapalle. All rights reserved.</p>
+      <p>Dine-In • Takeaway • Family Packs • Party Orders</p>
+    </div>
+  </footer>
+
+  <!-- SLIDE-OVER WHATSAPP ORDER CART -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/50 backdrop-blur-xs"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-parchment shadow-2xl flex flex-col">
+      <div class="p-5 bg-chili text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-display font-bold text-xl">Your Food Order</h3>
+          <p class="text-xs text-amber-100">Direct WhatsApp Takeaway / Table Order</p>
+        </div>
+        <button onclick="toggleCart(false)" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center font-bold">✕</button>
+      </div>
+
+      <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <div class="p-5 bg-white border-t border-amber-200 space-y-3">
+        <div class="grid grid-cols-2 gap-2">
+          <select id="order-type" class="bg-parchment border border-amber-300 rounded-xl px-3 py-2 text-xs font-semibold">
+            <option value="Takeaway / Parcel">🛍️ Takeaway / Parcel</option>
+            <option value="Dine-In Pre-Order">🍽️ Dine-In Pre-Order</option>
+            <option value="Local Delivery (CTM Road / Basinikonda)">🛵 Local Delivery</option>
+          </select>
+          <input id="customer-name" type="text" placeholder="Your Name" class="bg-parchment border border-amber-300 rounded-xl px-3 py-2 text-xs" />
+        </div>
+        <div class="flex items-center justify-between text-base font-bold pt-1">
+          <span>Estimated Total</span>
+          <span id="cart-total" class="text-chili font-display text-xl">₹0</span>
+        </div>
+        <button onclick="sendWhatsAppOrder()" class="w-full bg-leaf hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <span>Send Order via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MENU DATA & INTERACTIVE LOGIC -->
+  <script>
+    const MENU_ITEMS = [
+      { id: 1, name: "Andhra Chicken Dum Biryani (Single)", category: "Biryanis", diet: "nonveg", spice: "Spicy", price: 230, desc: "Aromatic basmati rice layered with marinated chicken, mint, fried onions & mirchi ka salan." },
+      { id: 2, name: "Andhra Chicken Dum Biryani (Family Pack)", category: "Biryanis", diet: "nonveg", spice: "Spicy", price: 580, desc: "Serves 3–4 people. Comes with chicken fry pieces, boiled eggs, raita & salan." },
+      { id: 3, name: "Natu Kodi Biryani", category: "Biryanis", diet: "nonveg", spice: "Fiery", price: 290, desc: "Country chicken cooked in rustic Rayalaseema spices layered with fragrant biryani rice." },
+      { id: 4, name: "Mutton Dum Biryani", category: "Biryanis", diet: "nonveg", spice: "Medium-Spicy", price: 320, desc: "Tender goat meat slow-cooked with saffron milk, whole garam masala & aged basmati." },
+      { id: 5, name: "Paneer Cashew Biryani", category: "Biryanis", diet: "veg", spice: "Medium", price: 220, desc: "Roasted cottage cheese cubes and golden cashews tossed in spiced biryani masala." },
+      { id: 6, name: "Veg Dum Biryani (Family Pack)", category: "Biryanis", diet: "veg", spice: "Medium", price: 460, desc: "Garden vegetables, baby potatoes & paneer layered with saffron rice for 3–4 guests." },
+
+      { id: 7, name: "Ragi Sangati with Natu Kodi Pulusu", category: "Rayalaseema Specials", diet: "nonveg", spice: "Fiery", price: 260, desc: "Traditional finger-millet balls paired with fiery country chicken gravy." },
+      { id: 8, name: "Gongura Mutton Curry", category: "Rayalaseema Specials", diet: "nonveg", spice: "Spicy", price: 310, desc: "Tangy sorrel leaves simmered with succulent mutton chunks and roasted red chilies." },
+      { id: 9, name: "Royyala Iguru (Prawn Roast)", category: "Rayalaseema Specials", diet: "nonveg", spice: "Spicy", price: 295, desc: "Coastal Andhra style semi-dry prawn masala infused with curry leaves and crushed pepper." },
+      { id: 10, name: "Full Andhra Veg Banana Leaf Meals", category: "Rayalaseema Specials", diet: "veg", spice: "Mild-Medium", price: 160, desc: "Steamed rice, pappu, sambar, rasam, 2 curries, fry, curd, papad, podi & pure ghee." },
+
+      { id: 11, name: "Andhra Chilli Chicken", category: "Starters", diet: "nonveg", spice: "Fiery", price: 220, desc: "House bestseller tossed with fresh green chilies, curry leaves & garlic." },
+      { id: 12, name: "Chicken 65 (Boneless)", category: "Starters", diet: "nonveg", spice: "Spicy", price: 230, desc: "Crispy deep-fried chicken bites tempered with yogurt, mustard seeds & curry leaves." },
+      { id: 13, name: "Apollo Fish", category: "Starters", diet: "nonveg", spice: "Medium-Spicy", price: 265, desc: "Boneless fish strips glazed in tangy, spicy Hyderabadi-Andhra masala." },
+      { id: 14, name: "Paneer Majestic", category: "Starters", diet: "veg", spice: "Medium", price: 210, desc: "Soft paneer strips coated in spiced yogurt-turmeric sauce with crisp curry leaves." },
+      { id: 15, name: "Crispy Baby Corn Manchurian", category: "Starters", diet: "veg", spice: "Mild", price: 185, desc: "Golden-fried baby corn tossed in ginger-garlic soy chili glaze." },
+
+      { id: 16, name: "Gutti Vankaya Kura (Stuffed Brinjal)", category: "Curries & Breads", diet: "veg", spice: "Medium-Spicy", price: 175, desc: "Baby brinjals stuffed with roasted peanut, sesame & coconut masala." },
+      { id: 17, name: "Andhra Kodi Kura (Chicken Curry)", category: "Curries & Breads", diet: "nonveg", spice: "Spicy", price: 225, desc: "Homestyle spicy onion-tomato chicken gravy finished with freshly ground garam masala." },
+      { id: 18, name: "Paneer Butter Masala", category: "Curries & Breads", diet: "veg", spice: "Mild", price: 210, desc: "Rich, creamy tomato-cashew gravy with soft paneer cubes." },
+      { id: 19, name: "Butter Naan / Garlic Naan (2 Pcs)", category: "Curries & Breads", diet: "veg", spice: "Mild", price: 85, desc: "Freshly baked clay-oven leavened flatbread brushed with melted butter." },
+
+      { id: 20, name: "Double Ka Meetha", category: "Desserts & Drinks", diet: "veg", spice: "Sweet", price: 95, desc: "Ghee-roasted bread pudding soaked in cardamom-saffron milk and topped with nuts." },
+      { id: 21, name: "Junnu (Traditional Steamed Milk Pudding)", category: "Desserts & Drinks", diet: "veg", spice: "Sweet", price: 90, desc: "Classic Andhra jaggery and black-pepper infused milk delicacy." },
+      { id: 22, name: "Spiced Andhra Buttermilk (Majjiga)", category: "Desserts & Drinks", diet: "veg", spice: "Cool", price: 45, desc: "Chilled churned buttermilk tempered with ginger, green chili, cilantro & asafoetida." }
+    ];
+
+    let activeCategory = "All";
+    let activeDiet = "all";
+    let cart = {};
+
+    function init() {
+      const categories = ["All", ...new Set(MENU_ITEMS.map(i => i.category))];
+      const tabsEl = document.getElementById("category-tabs");
+      tabsEl.innerHTML = categories.map(cat => `
+        <button onclick="setCategory('${cat}')"
+          class="cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${cat === activeCategory ? 'bg-chili text-white border-chili' : 'bg-white text-stone-700 border-amber-200 hover:border-chili'}"
+          data-cat="${cat}">
+          ${cat}
+        </button>
+      `).join("");
+      renderMenu();
+      updateCartUI();
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(btn => {
+        const isCurrent = btn.dataset.cat === cat;
+        btn.className = `cat-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap border transition ${isCurrent ? 'bg-chili text-white border-chili' : 'bg-white text-stone-700 border-amber-200 hover:border-chili'}`;
+      });
+      renderMenu();
+    }
+
+    function setDietFilter(diet) {
+      activeDiet = diet;
+      ["all", "veg", "nonveg"].forEach(d => {
+        const el = document.getElementById(`filter-${d}`);
+        if (d === diet) {
+          el.classList.add("bg-charcoal", "text-white");
+          el.classList.remove("text-leaf", "text-chili");
+        } else {
+          el.classList.remove("bg-charcoal", "text-white");
+          if (d === "veg") el.classList.add("text-leaf");
+          if (d === "nonveg") el.classList.add("text-chili");
+        }
+      });
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const query = document.getElementById("menu-search").value.toLowerCase().trim();
+      const filtered = MENU_ITEMS.filter(item => {
+        const matchCat = activeCategory === "All" || item.category === activeCategory;
+        const matchDiet = activeDiet === "all" || item.diet === activeDiet;
+        const matchQuery = !query || item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+        return matchCat && matchDiet && matchQuery;
+      });
+
+      const grid = document.getElementById("menu-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-amber-200 text-stone-500">No dishes match your filter. Try clearing the search box.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const badge = item.diet === "veg"
+          ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-leaf bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">🟢 VEG</span>`
+          : `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-chili bg-red-50 border border-red-200 px-2 py-0.5 rounded-md">🔺 NON-VEG</span>`;
+
+        return `
+          <div class="bg-white border border-amber-200/90 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:shadow-md transition">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                ${badge}
+                <span class="text-[11px] font-semibold text-amber-800 bg-amber-100 px-2 py-0.5 rounded-md">🌶️ ${item.spice}</span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-charcoal leading-snug">${item.name}</h3>
+              <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">${item.desc}</p>
+            </div>
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-amber-100">
+              <span class="font-display font-extrabold text-lg text-charcoal">₹${item.price}</span>
+              ${qty === 0
+                ? `<button onclick="changeQty(${item.id}, 1)" class="bg-amber-100 hover:bg-chili hover:text-white text-charcoal font-bold text-xs px-4 py-2 rounded-xl border border-amber-300 transition">+ Add</button>`
+                : `<div class="inline-flex items-center bg-chili text-white rounded-xl overflow-hidden">
+                    <button onclick="changeQty(${item.id}, -1)" class="px-3 py-1.5 font-bold hover:bg-chiliDark">−</button>
+                    <span class="px-2.5 text-xs font-bold">${qty}</span>
+                    <button onclick="changeQty(${item.id}, 1)" class="px-3 py-1.5 font-bold hover:bg-chiliDark">+</button>
+                   </div>`
+              }
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) delete cart[id];
+      else cart[id] = next;
+      renderMenu();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      const totalCount = entries.reduce((sum, [, q]) => sum + q, 0);
+      document.getElementById("header-cart-count").textContent = totalCount;
+
+      const listEl = document.getElementById("cart-items");
+      if (!entries.length) {
+        listEl.innerHTML = `<div class="text-center py-12 text-stone-500 text-sm">Your order basket is empty.<br/>Add dishes from the menu to place a WhatsApp order.</div>`;
+        document.getElementById("cart-total").textContent = "₹0";
+        return;
+      }
+
+      let totalAmount = 0;
+      listEl.innerHTML = entries.map(([id, qty]) => {
+        const item = MENU_ITEMS.find(m => m.id === Number(id));
+        const sub = item.price * qty;
+        totalAmount += sub;
+        return `
+          <div class="bg-white border border-amber-200 rounded-xl p-3 flex items-center justify-between gap-3">
+            <div>
+              <p class="font-semibold text-sm text-charcoal">${item.name}</p>
+              <p class="text-xs text-stone-500">₹${item.price} × ${qty} = <strong>₹${sub}</strong></p>
+            </div>
+            <div class="inline-flex items-center bg-amber-100 border border-amber-300 rounded-lg">
+              <button onclick="changeQty(${item.id}, -1)" class="px-2.5 py-1 font-bold text-sm">−</button>
+              <span class="px-2 text-xs font-bold">${qty}</span>
+              <button onclick="changeQty(${item.id}, 1)" class="px-2.5 py-1 font-bold text-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-total").textContent = `₹${totalAmount}`;
+    }
+
+    function toggleCart(open) {
+      document.getElementById("cart-drawer").classList.toggle("hidden", !open);
+    }
+
+    function sendWhatsAppOrder() {
+      const entries = Object.entries(cart);
+      if (!entries.length) {
+        alert("Please add at least one item from the menu first.");
+        return;
+      }
+      const orderType = document.getElementById("order-type").value;
+      const custName = document.getElementById("customer-name").value.trim() || "Guest";
+      let total = 0;
+      const lines = entries.map(([id, qty], idx) => {
+        const item = MENU_ITEMS.find(m => m.id === Number(id));
+        const sub = item.price * qty;
+        total += sub;
+        return `${idx + 1}. ${item.name} x${qty} - ₹${sub}`;
+      });
+
+      const msg = [
+        `*New Order - ${RESTAURANT_CONFIG.name}*`,
+        `📍 Branch: CTM Road, Basinikonda / Near RTC Bus Stand`,
+        `👤 Name: ${custName}`,
+        `📦 Type: ${orderType}`,
+        ``,
+        `*Items:*`,
+        ...lines,
+        ``,
+        `*Estimated Total: ₹${total}*`
+      ].join("\n");
+
+      window.open(`https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function submitReservation(e) {
+      e.preventDefault();
+      const name = document.getElementById("res-name").value.trim();
+      const phone = document.getElementById("res-phone").value.trim();
+      const guests = document.getElementById("res-guests").value;
+      const time = document.getElementById("res-time").value;
+      const notes = document.getElementById("res-notes").value.trim() || "None";
+
+      const msg = [
+        `*Table Reservation - ${RESTAURANT_CONFIG.name}*`,
+        `📍 CTM Road, Basinikonda / Near RTC Bus Stand, Madanapalle`,
+        `👤 Name: ${name}`,
+        `📞 Mobile: ${phone}`,
+        `👨‍👩‍👧‍👦 Guests: ${guests}`,
+        `🕒 Date & Time: ${time.replace("T", " ")}`,
+        `📝 Notes: ${notes}`
+      ].join("\n");
+
+      window.open(`https://wa.me/${RESTAURANT_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    init();
+  </script>
+</body>
+</html>
